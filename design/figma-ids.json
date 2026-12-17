@@ -1,0 +1,36 @@
+{
+  "fileKey": "XIEBcNDLKQ3UmqUfKwuS2V",
+  "fileUrl": "https://www.figma.com/design/XIEBcNDLKQ3UmqUfKwuS2V",
+  "pages": {
+    "main": "0:1",
+    "mobileAuth": "2:73",
+    "components": "2:74"
+  },
+  "componentBoard": "3:7",
+  "components": {
+    "Button/Primary/MD": "3:31",
+    "Button/Primary/LG": "3:35",
+    "Button/Secondary/MD": "3:39",
+    "Button/Secondary/SM": "3:43",
+    "Button/Dark/MD": "3:48",
+    "Button/Success/SM": "3:52",
+    "Button/Danger/SM": "3:56",
+    "Button/Ghost/SM": "3:60",
+    "Badge/Status/Todo": "3:76",
+    "Badge/Status/In progress": "3:79",
+    "Badge/Status/In review": "3:82",
+    "Badge/Status/Done": "3:85",
+    "Badge/Priority/Low": "3:89",
+    "Badge/Priority/Medium": "3:91",
+    "Badge/Priority/High": "3:94",
+    "Badge/Priority/Urgent": "3:97",
+    "Avatar/24": "3:102",
+    "Avatar/32": "3:106",
+    "Avatar/40": "3:110",
+    "Avatar/48": "3:114",
+    "Avatar/64": "3:118",
+    "Input/Default": "3:134",
+    "Input/Focus": "3:138"
+  },
+  "frames": {}
+}
