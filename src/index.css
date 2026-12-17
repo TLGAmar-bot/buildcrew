@@ -101,18 +101,27 @@
   }
 
   html {
+    height: 100%;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    /* Avoid double-tap zoom shifting the standalone UI; pinch still works. */
+    touch-action: manipulation;
+    /* Stop iOS standalone rubber-banding / pull-to-refresh from shifting the UI. */
+    overscroll-behavior-y: none;
   }
 
   body {
     margin: 0;
-    min-height: 100dvh;
+    /* svh stays put when iOS toolbars or the keyboard animate; dvh does not. */
+    min-height: 100vh;
+    min-height: 100svh;
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
   }
 
   button,
@@ -152,6 +161,11 @@
 
   .safe-top {
     padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .safe-x {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
   }
 
   .scrollbar-slim {
@@ -207,4 +221,16 @@
 [data-sonner-toast] {
   border-radius: 16px !important;
   box-shadow: var(--shadow-pop) !important;
+}
+
+/* iOS Safari and installed PWAs auto-zoom the page when a focused field has a
+   font size below 16px, making the whole UI jump and stay shifted. Keep form
+   controls at 16px on touch devices. Intentionally unlayered so it wins over
+   smaller text-size utilities on inputs. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }

@@ -165,7 +165,7 @@ function NotificationsPanel({ onClose }: { onClose: () => void }) {
         )}
       </div>
 
-      <div className="scrollbar-slim max-h-[min(460px,65dvh)] overflow-y-auto">
+      <div className="scrollbar-slim max-h-[min(460px,65svh)] overflow-y-auto overscroll-contain">
         {isLoading ? (
           <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted">
             <Spinner /> Loading notifications…
@@ -315,7 +315,7 @@ export function AppShell() {
   if (!user) return null
 
   return (
-    <div className="min-h-dvh bg-paper">
+    <div className="min-h-svh bg-paper">
       <RealtimeBridge userId={user.id} />
 
       {/* Desktop sidebar */}
@@ -459,9 +459,9 @@ export function AppShell() {
       </aside>
 
       {/* Main column */}
-      <div className="min-h-dvh lg:pl-[272px]">
+      <div className="min-h-svh lg:pl-[272px]">
         <OfflineBanner />
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line/70 bg-paper/85 px-4 backdrop-blur-md sm:px-6 lg:px-10">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-line/70 bg-paper px-4 sm:px-6 lg:px-10">
           <div className="flex min-w-0 items-center gap-3">
             <Link to="/" className="rounded-xl lg:hidden" aria-label="BuildCrew home">
               <Logo size={30} theme="light" />
@@ -523,17 +523,17 @@ export function AppShell() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] px-4 pb-28 pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
+        <main className="mx-auto w-full max-w-[1440px] px-4 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] pt-6 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8">
           <Outlet />
         </main>
       </div>
 
       {/* Mobile bottom navigation */}
       <nav
-        className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 backdrop-blur-md lg:hidden"
+        className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white lg:hidden"
         aria-label="Mobile navigation"
       >
-        <div className="grid h-16 grid-cols-4">
+        <div className="safe-x grid h-16 grid-cols-4">
           {mobileNav.map((item) => {
             const Icon = item.icon
             return (

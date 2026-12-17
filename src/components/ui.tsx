@@ -253,7 +253,7 @@ export function Spinner({ className }: { className?: string }) {
 
 export function PageLoader({ label = 'Loading your workspace…' }: { label?: string }) {
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-5 bg-paper">
+    <div className="flex min-h-svh flex-col items-center justify-center gap-5 bg-paper">
       <Logo size={42} theme="light" />
       <div className="flex items-center gap-2 text-sm font-medium text-muted">
         <Spinner className="size-4 text-brand-600" />
@@ -376,7 +376,7 @@ export function Modal({
         aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
         className={cn(
-          'relative flex max-h-[93dvh] w-full animate-modal-in flex-col overflow-hidden rounded-t-3xl bg-white shadow-float outline-none sm:max-h-[88dvh] sm:rounded-3xl',
+          'relative flex max-h-[93svh] w-full animate-modal-in flex-col overflow-hidden rounded-t-3xl bg-white pb-[env(safe-area-inset-bottom,0px)] shadow-float outline-none sm:max-h-[88svh] sm:rounded-3xl sm:pb-0',
           modalSizes[size],
         )}
       >
@@ -398,7 +398,7 @@ export function Modal({
             </button>
           </div>
         )}
-        <div className="scrollbar-slim flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div className="scrollbar-slim flex-1 overflow-y-auto overscroll-contain px-6 py-5">{children}</div>
         {footer && (
           <div className="flex flex-col-reverse gap-2 border-t border-line bg-stone-50/60 px-6 py-4 sm:flex-row sm:justify-end">
             {footer}

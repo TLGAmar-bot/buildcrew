@@ -529,7 +529,7 @@ export function TaskDrawer({
         aria-modal="true"
         aria-label={`Task details: ${task.title}`}
         tabIndex={-1}
-        className="relative flex h-dvh w-full max-w-[600px] animate-drawer-in flex-col bg-white shadow-float outline-none"
+        className="relative flex h-svh w-full max-w-[600px] animate-drawer-in flex-col bg-white shadow-float outline-none"
       >
         <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line px-5 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5 text-sm font-bold text-ink">
@@ -550,7 +550,7 @@ export function TaskDrawer({
           </button>
         </header>
 
-        <div className="scrollbar-slim flex-1 overflow-y-auto px-5 py-6 sm:px-6">
+        <div className="scrollbar-slim flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pt-6 sm:px-6">
           <div className="flex flex-wrap items-center gap-2">
             <span className={cn('rounded-full border px-2.5 py-1 text-[11px] font-bold', priority.badge)}>
               {priority.label} priority

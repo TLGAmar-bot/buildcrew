@@ -20,7 +20,7 @@ export function PWAUpdatePrompt() {
   if (!needRefresh) return null
 
   return (
-    <div className="fixed bottom-24 right-4 z-[60] w-[min(340px,calc(100vw-32px))] animate-fade-up rounded-2xl border border-line bg-white p-4 shadow-pop lg:bottom-6 lg:right-6">
+    <div className="fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom,0px))] right-4 z-[60] w-[min(340px,calc(100vw-32px))] animate-fade-up rounded-2xl border border-line bg-white p-4 shadow-pop lg:bottom-6 lg:right-6">
       <div className="flex items-start gap-3">
         <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
           <RefreshCw className="size-4" />

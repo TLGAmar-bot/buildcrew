@@ -28,7 +28,7 @@ export function safeNext(raw: string | null) {
 
 function AuthShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)]">
+    <div className="min-h-svh bg-paper lg:grid lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)]">
       <aside className="relative hidden overflow-hidden bg-sidebar px-12 py-11 text-white lg:flex lg:flex-col lg:justify-between xl:px-16">
         <div className="bg-dot-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div
@@ -126,7 +126,7 @@ function AuthShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      <main className="flex min-h-dvh flex-col px-5 py-6 sm:px-8 lg:px-12">
+      <main className="flex min-h-svh flex-col px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pt-6 sm:px-8 lg:px-12">
         <div className="lg:hidden">
           <Logo size={34} theme="light" />
         </div>

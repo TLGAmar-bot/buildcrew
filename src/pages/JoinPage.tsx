@@ -23,7 +23,7 @@ import { ProjectMark } from '../components/ProjectMark'
 
 function JoinShell({ children }: { children: ReactNode }) {
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-hidden bg-paper">
+    <div className="relative flex min-h-svh flex-col overflow-hidden bg-paper">
       <div className="bg-dot-grid-dark pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
       <div
         className="pointer-events-none absolute -left-32 -top-40 size-[420px] rounded-full bg-brand-300/25 blur-3xl"

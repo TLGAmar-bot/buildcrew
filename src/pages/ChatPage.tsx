@@ -727,7 +727,7 @@ function ChannelThread({
         <div
           ref={scrollRef}
           onScroll={onScroll}
-          className="scrollbar-slim min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-6"
+          className="scrollbar-slim min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-6"
         >
           {query.isLoading ? (
             <div className="flex h-full items-center justify-center gap-2 text-sm text-muted">
@@ -930,7 +930,7 @@ function DmThreadView({
         <div
           ref={scrollRef}
           onScroll={onScroll}
-          className="scrollbar-slim min-h-0 flex-1 overflow-y-auto px-3 py-4 sm:px-6"
+          className="scrollbar-slim min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-6"
         >
           {query.isLoading ? (
             <div className="flex h-full items-center justify-center gap-2 text-sm text-muted">
@@ -1063,7 +1063,7 @@ function NewDmModal({
           {visible.length === 0 ? (
             <p className="py-6 text-center text-sm text-muted">No teammates match “{search.trim()}”.</p>
           ) : (
-            <ul className="scrollbar-slim -mx-1 max-h-80 space-y-1 overflow-y-auto px-1">
+            <ul className="scrollbar-slim -mx-1 max-h-80 space-y-1 overflow-y-auto overscroll-contain px-1">
               {visible.map((person) => (
                 <li key={person.id}>
                   <button
@@ -1436,7 +1436,7 @@ export function ChatPage() {
 
   return (
     <div className="animate-fade-up">
-      <div className="flex h-[calc(100dvh-200px)] min-h-[500px] overflow-hidden rounded-3xl border border-line bg-white shadow-card lg:h-[calc(100dvh-144px)]">
+      <div className="flex h-[calc(100svh_-_200px_-_env(safe-area-inset-bottom,0px))] min-h-[500px] overflow-hidden rounded-3xl border border-line bg-white shadow-card lg:h-[calc(100svh_-_144px)]">
         {/* Conversation list */}
         <aside
           className={cn(
@@ -1497,7 +1497,7 @@ export function ChatPage() {
             </div>
           </div>
 
-          <div className="scrollbar-slim min-h-0 flex-1 overflow-y-auto px-2.5 py-4">
+          <div className="scrollbar-slim min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 py-4">
             {nothingMatches ? (
               <div className="px-4 py-10 text-center">
                 <div className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-stone-100 text-stone-400">
