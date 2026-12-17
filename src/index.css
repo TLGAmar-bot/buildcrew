@@ -105,10 +105,11 @@
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    /* Avoid double-tap zoom shifting the standalone UI; pinch still works. */
-    touch-action: manipulation;
+    /* Lock the viewport: allow scrolling but no pinch-zoom, double-tap zoom or
+       two-finger panning on iOS, Android and installed PWAs. */
+    touch-action: pan-x pan-y;
     /* Stop iOS standalone rubber-banding / pull-to-refresh from shifting the UI. */
-    overscroll-behavior-y: none;
+    overscroll-behavior: none;
   }
 
   body {
@@ -121,7 +122,8 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overscroll-behavior-y: none;
+    overflow-x: clip;
+    overscroll-behavior: none;
   }
 
   button,
