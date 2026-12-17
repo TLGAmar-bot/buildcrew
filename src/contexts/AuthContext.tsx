@@ -19,21 +19,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true
-
-    void supabase.auth.getSession().then(({ data }) => {
-      if (!active) return
-      setSession(data.session)
+    let settled = false
+    // Auth init can stall on flaky networks or a stuck token refresh. Never leave
+    // visitors on the loading screen: fall back to signed-out after a few seconds.
+    const settle = () => {
+      if (!active || settled) return
+      settled = true
+      window.clearTimeout(timeout)
       setLoading(false)
-    })
+    }
+    const timeout = window.setTimeout(settle, 8000)
+
+    void supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (!active) return
+        if (data.session) setSession(data.session)
+        settle()
+      })
+      .catch(() => settle())
 
     const { data: subscription } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (!active) return
       if (!nextSession) queryClient.clear()
       setSession(nextSession)
+      settled = true
+      window.clearTimeout(timeout)
       setLoading(false)
     })
 
     return () => {
       active = false
+      window.clearTimeout(timeout)
       subscription.subscription.unsubscribe()
     }
   }, [queryClient])

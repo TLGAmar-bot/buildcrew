@@ -130,7 +130,11 @@ The workflow helpers and permission rules mirrored in the client live in `src/li
 
 ### Email confirmation
 
-Supabase Auth requires email confirmation for new sign-ups by default. After signing up in the app, a user must confirm their email address before they can sign in. While developing without SMTP configured, you can confirm users from **Supabase Dashboard → Authentication → Users**.
+No outbound email service is configured, so BuildCrew does **not** ask new users to confirm their email. The migration `20261217000004_auto_confirm_signups.sql` installs a `before insert` trigger on `auth.users` (`buildcrew_auto_confirm_signups`) that sets `email_confirmed_at` as soon as someone signs up. Sign-up therefore returns a session immediately and the app opens signed in.
+
+- If you later configure SMTP and want real email verification, turn **Confirm email** back on under **Supabase Dashboard → Authentication → Sign In / Providers → Email**, then drop the trigger:
+  `drop trigger if exists buildcrew_auto_confirm_signups on auth.users;`
+- Email **links** (password reset, confirmation) use the project's **Site URL** and **Redirect URLs** under **Supabase Dashboard → Authentication → URL Configuration**. Set the Site URL to `https://tlgamar-bot.github.io/buildcrew/` and add `https://tlgamar-bot.github.io/buildcrew/**` (and `http://localhost:5173/**` for local dev) to the redirect allow-list. On a fresh Supabase project the Site URL defaults to `http://localhost:3000`, which sends password-reset links to a dead local address.
 
 ---
 
@@ -168,7 +172,7 @@ The scripts exit with a clear "Missing SMOKE_…" message if the variables are n
 - **Authorization lives in Postgres.** All 14 tables in `public` have RLS enabled, `authenticated` has `SELECT` only (no direct insert/update/delete), `anon` has no table privileges, and every mutation is a `SECURITY DEFINER` RPC with `set search_path = ''` that checks `auth.uid()` and project roles. No public function is executable by `anon`.
 - **Publishable key is public by design.** The `sb_publishable_…` key (and the Supabase URL) are visible in the browser bundle of any Supabase app. Security does not depend on hiding them — keep RLS and the RPC checks intact, and never put a `service_role`/secret key in the repo, the client, or Actions logs. If the publishable key is ever abused, rotate it in Supabase Dashboard → Project Settings → API and update the `VITE_SUPABASE_PUBLISHABLE_KEY` secret.
 - **No credentials in the repo.** `.env.local` is gitignored, workflows use Actions secrets, and scripts read credentials from environment variables. If you fork or share the repo, set your own `VITE_SUPABASE_*` secrets.
-- **Recommended Supabase Auth settings:** keep email confirmation on, disable anonymous sign-ins, add your deployed origin to Auth → URL Configuration → Redirect URLs, and turn on leaked-password protection (HaveIBeenPwned).
+- **Supabase Auth settings:** new sign-ups are confirmed immediately by the `buildcrew_auto_confirm_signups` trigger because this project has no email delivery (the dashboard "Confirm email" toggle is still on, so any email link would otherwise block sign-in). Disable anonymous sign-ins, set **Site URL** to `https://tlgamar-bot.github.io/buildcrew/` and add `https://tlgamar-bot.github.io/buildcrew/**` to **Redirect URLs** (the default `http://localhost:3000` breaks password-reset links), consider enabling leaked-password protection (HaveIBeenPwned) and CAPTCHA, and turn "Confirm email" on + drop the trigger together only if you configure SMTP.
 - **Residual risks to know about:** there is no per-user rate limiting on RPCs (a signed-in user could spam projects/messages; Supabase's platform limits apply), a DM thread keeps working for its two participants even if they later stop sharing a project, and the repo is public so anyone can create an account on the live Supabase project if sign-ups are open. Close sign-ups or add CAPTCHA/rate limits before treating the deployment as production.
 
 ---
